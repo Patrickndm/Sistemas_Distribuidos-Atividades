@@ -18,6 +18,7 @@ while True:
     opcao = input("Escolha uma opção: ")
 
     if opcao == "0":
+        print("Encerrando cliente...")
         break
 
     if opcao == "1" or opcao == "2" or opcao == "3" or opcao == "4":
