@@ -1,0 +1,21 @@
+Nesta primeira atividade prática, vamos implementar e executar exemplos de comunicação entre processos utilizando dois modelos: RPC e REST, conforme estudado em sala de aula.
+
+A atividade será realizada inicialmente no laboratório e, devido as limitações de comunicação entre máquinas distintas impostas pela legislação da UEM, iremos executar os experimentos em uma arquitetura local, centralizada. Desse modo, iremos apenas simular o funcionamento da comunicação entre processos em Sistemas Distribuídos.
+
+A linguagem de programação a ser utilizada é a linguagem Python.
+
+Para isso, faça o seguinte:
+
+    Baixe os arquivos em anexo;
+    Siga as instruções do professor para realizar a implementação e comunicação de duas operações matemáticas básicas: soma e multiplicação; 
+    Tanto para o RPC como para o REST, abra um terminal e inicie a execução do servidor antes de iniciar a execução do cliente;
+    Baseado nas instruções do professor, implementa mais duas operações: subtração e divisão;
+
+Para a comunicação REST, vamos utilizar o seguinte padrão de URL:
+
+http://[endereco]:[porta]/[operação]?[parametros]
+
+Na qual as operações devem ser "somar", "subtrair", "multiplicar" ou "dividir". Os parâmetros devem ser "a" e "b".
+
+No caso da comunicação RPC, o nome dos procedimentos e procedimentos devem seguir o mesmo padrão estabelecido no modelo REST.
+Sua submissão final deve ser os quatro arquivos devidamente implementados!
