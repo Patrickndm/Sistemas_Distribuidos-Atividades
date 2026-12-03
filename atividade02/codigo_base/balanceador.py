@@ -20,12 +20,31 @@ SERVIDORES = {
 }
 
 
-def aplicar_balanceamento():
+def aplicar_balanceamento(estrat_balanceamento):
     global indice_rr
 
+    #com o lock, garantimos que o acesso a variavel compartilhada 'ativos' não sofra interferencia de outras threads
     with lock:
-        #implementar na aula
-        return None
+        #se a estrategia for randomica
+        #escolhe um servidor aleatorio 
+        if estrat_balanceamento == "rand":
+            return random.choice(list(SERVIDORES.keys()))
+        #se a estrategia for round-robin
+            #escolhe o servidor com base no estado anterior de indice_rr
+            #atualiza o indice do round-robin para o proximo servidor
+            #retorna o servidor escolhido
+        elif estrat_balanceamento == "rr":
+            servidor = list(SERVIDORES.keys())[indice_rr]
+            indice_rr = (indice_rr + 1) % len(SERVIDORES)
+            return servidor
+        #se a estrategia for least connections (lc)
+            #encontra o servidor com o menor numero de requisicoes ativas
+            #armazena uma lista de servidores empatados com o menor numero de requisicoes ativas
+            #escolhendo de forma aleatoria entre os servidores empatados. se for só um servidor, será ele.
+        elif estrat_balanceamento == "lc":
+            minimo = min(ativos.values())
+            empatados = [s for s, qtd in ativos.items() if qtd == minimo]
+            return random.choice(empatados)
 
 
 def receber_finalizacoes():
