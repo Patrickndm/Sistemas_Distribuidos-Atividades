@@ -21,13 +21,23 @@ sock.bind((host, porta))
 print(f"[Servidor {rotulo}] ouvindo em {host}:{porta}")
 
 while True:
+    #exemplo de mensagem recebida: REQUEST;1;10
     dados, endereco = sock.recvfrom(tam_buffer_udp)
     mensagem = dados.decode().strip()
-
-    #exemplo de mensagem recebida: REQUEST;1;10
     
-    #implementar o tratamento da mensagem
+    #divide cada parte da mensagem pelo separador ";"
+    #se a mensagem não tiver 3 partes ou a primeira parte não for "REQUEST", ignora a mensagem  
+    partes = mensagem.split(";")
+    if len(partes) != 3 or partes[0] != "REQUEST":
+        continue
 
-    print(f"[Servidor {rotulo}] finalizou {id_requisicao}")
+    #armazena as partes da mensagem em variáveis diferentes, ignorando a primeira parte que é apenas o tipo da mensagem
+    #simula o tempo de processamento da requisição
+    #envia para o balanceador a mensagem de finalização da requisição
+    _, id_requisicao, tempo = partes
+    time.sleep(int(tempo) / 1000)
+    sock.sendto(f"DONE;{id_requisicao};{rotulo}".encode(), endereco)
+    
+    print(f"[Servidor {rotulo}] finalizou {id_requisicao}") 
 
 sock.close()
