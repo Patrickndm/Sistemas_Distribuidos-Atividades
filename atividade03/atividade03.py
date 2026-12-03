@@ -85,10 +85,10 @@ def simular(servidores, t, cargasTrabalho):
     return logs_rtts
 
 def plotar_grafico(resultados, t):
-    #uma figura com um unico grafico
+    #geramos uma figura com um unico grafico
     fig, eixo = plt.subplots(figsize=(10, 5))
 
-    #uma linha por servidor, com o rtt medio dos usuarios em cada instante
+    #cria uma linha por servidor, com o rtt medio dos usuarios em cada instante
     for label, rtts in resultados.items():
         eixo.plot(range(t), rtts, label=f"Servidor {label}")
 
@@ -98,7 +98,7 @@ def plotar_grafico(resultados, t):
     eixo.grid(True)
     eixo.legend()
 
-    #ajusta o espacamento e salva em png
+    #faz o ajuste do espacamento e salva em png
     plt.tight_layout()
     plt.savefig("rtt_servidores.png")
 

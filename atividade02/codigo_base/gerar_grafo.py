@@ -4,7 +4,7 @@ import matplotlib.pyplot as plt
 
 #inicializacao:
 # python gerar_grafico.py nome_da_entrada.txt
-# precisa dos tres logs da MESMA entrada, na mesma pasta do script:
+# precisa dos tres logs da MESMA entrada, na mesma pasta:
 # log_rand.txt; log_rr.txt; log_lc.txt
 # exemplo: python gerar_grafico.py entrada01
 # gera o arquivo comparacao_algoritmos_entrada01.png
@@ -44,13 +44,13 @@ def ler_log(caminho):
 
 if __name__ == '__main__':
 
-    #se informado, o sufixo e acrescentado ao nome da imagem (ex.: entrada01)
+    #se for informado, acrescenta ao nome da imagem (ex.: entrada01)
     nome_imagem = "comparacao_algoritmos"
     if len(sys.argv) > 1:
         nome_imagem += f"_{sys.argv[1]}"
     nome_imagem += ".png"
 
-    #uma figura com tres graficos lado a lado, um para cada algoritmo
+    #cria a figura com tres graficos lado a lado, um para cada algoritmo
     fig, eixos = plt.subplots(1, 3, figsize=(15, 5))
 
     #percorre os tres graficos e os tres algoritmos em paralelo
@@ -68,7 +68,7 @@ if __name__ == '__main__':
         eixo.grid(True)
         eixo.legend()
 
-        #pico de requisicoes ativas de cada servidor, para comparar os algoritmos no terminal
+        #imprime o pico de requisicoes ativas de cada servidor, para comparar os algoritmos no terminal
         print(f"{titulo}: pico A={max(ativos_a)} B={max(ativos_b)} C={max(ativos_c)}")
 
     #ajusta o espacamento entre os graficos e salva em png
