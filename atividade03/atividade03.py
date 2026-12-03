@@ -1,6 +1,7 @@
 import sys
 import random
 import statistics
+import matplotlib.pyplot as plt
 
 class ServidorLocal:
     def __init__(self, line):
@@ -24,7 +25,7 @@ class ServidorLocal:
             f"rtt_primario=[{self.rtt_primary_min}, {self.rtt_primary_max}] ms, "
             f"max_usuarios={self.max_users}, "
             f"rtt_usuario=[{self.rtt_user_min}, {self.rtt_user_max}] ms, "
-            f"limiar_replica={self.replication_threshold_pct}%"
+            f"limiar_replica={self.replication_threshold_pct}%)"
         )
     
     def verificaReplicaDinamica(self, usuariosAtivos):
@@ -84,8 +85,22 @@ def simular(servidores, t, cargasTrabalho):
     return logs_rtts
 
 def plotar_grafico(resultados, t):
-   #TODO
-    return None
+    #geramos uma figura com um unico grafico
+    fig, eixo = plt.subplots(figsize=(10, 5))
+
+    #cria uma linha por servidor, com o rtt medio dos usuarios em cada instante
+    for label, rtts in resultados.items():
+        eixo.plot(range(t), rtts, label=f"Servidor {label}")
+
+    eixo.set_title("RTT médio dos usuários ao longo do tempo")
+    eixo.set_xlabel("Tempo")
+    eixo.set_ylabel("RTT médio (ms)")
+    eixo.grid(True)
+    eixo.legend()
+
+    #faz o ajuste do espacamento e salva em png
+    plt.tight_layout()
+    plt.savefig("rtt_servidores.png")
 
 
 if __name__ == "__main__":    
