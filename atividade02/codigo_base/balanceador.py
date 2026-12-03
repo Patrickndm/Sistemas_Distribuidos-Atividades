@@ -98,8 +98,23 @@ if __name__ == '__main__':
 
     for id_requisicao, tempo in requisicoes:
 
-        #implementar a lógica de balanceamento e envio para o servidor
-        
+        #escolhemos o servidor
+        servidor = aplicar_balanceamento(estrat_balanceamento)
+
+        #montamos a mensagem ao servidor escolhido e enviamos via UDP
+        mensagem = f"REQUEST;{id_requisicao};{tempo}"      
+
+        #com o lock, garantimos que o acesso a variavel compartilhada 'ativos' não sofra interferencia de outras threads
+            #somamos 1 ao servidor escolhido, indicando que ele está processando uma requisição
+            #enviamos ao servidor escolhido a requisicao montada em mensagem
+            #registramos a requisicao no log, somando 1 ao servidor escolhido
+        with lock:
+            ativos[servidor] += 1
+            sock.sendto(mensagem.encode(), SERVIDORES[servidor])  
+            registrar_log()
+
+        #tempo de espera entre envio de requisicoes, simulando o intervalo de chegada de requisicoes
+        time.sleep(intervalo_em_ms / 1000)
 
     #aguardando a finalização de todas as tarefas por parte dos servidores
     while True:
