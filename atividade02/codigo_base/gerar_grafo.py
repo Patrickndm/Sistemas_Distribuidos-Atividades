@@ -2,8 +2,7 @@ import sys
 
 import matplotlib.pyplot as plt
 
-#inicializacao:
-# python gerar_grafico.py nome_da_entrada.txt
+# python gerar_grafico.py
 # precisa dos tres logs da MESMA entrada, na mesma pasta:
 # log_rand.txt; log_rr.txt; log_lc.txt
 # exemplo: python gerar_grafico.py entrada01
